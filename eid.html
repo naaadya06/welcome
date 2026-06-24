@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eid Ul Adh-ha Greeting</title>
+  <style>
+    :root{
+      --emerald:#0f6b4a;
+      --emerald-2:#0b4f36;
+      --gold:#d8b25c;
+      --gold-2:#f3d27b;
+      --white:#ffffff;
+      --ink:#eaf6f0;
+    }
+
+    *{ box-sizing:border-box; margin:0; padding:0; }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      color: var(--white);
+      overflow-x:hidden;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(216,178,92,.18), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(15,107,74,.35), transparent 45%),
+        linear-gradient(180deg, #05110b 0%, #07160f 55%, #041009 100%);
+      position:relative;
+    }
+
+    /* Subtle Islamic geometric vibe (pure CSS) */
+    body::before{
+      content:"";
+      position:absolute;
+      inset:-60px;
+      z-index:0;
+      pointer-events:none;
+      opacity:.55;
+      background:
+        repeating-linear-gradient(60deg,
+          rgba(216,178,92,.08) 0 2px,
+          transparent 2px 22px),
+        repeating-linear-gradient(-60deg,
+          rgba(15,107,74,.10) 0 2px,
+          transparent 2px 26px),
+        radial-gradient(circle at 25% 25%, rgba(216,178,92,.18) 0 2px, transparent 3px),
+        radial-gradient(circle at 75% 30%, rgba(216,178,92,.13) 0 2px, transparent 3px),
+        radial-gradient(circle at 40% 75%, rgba(216,178,92,.11) 0 2px, transparent 3px);
+      filter: blur(.2px);
+    }
+
+    /* tiny arabesque tiles */
+    body::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      opacity:.25;
+      background:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0/34px 34px,
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0/34px 34px,
+        repeating-radial-gradient(circle at 50% 50%, rgba(216,178,92,.08) 0 1px, transparent 1px 24px);
+      mix-blend-mode: screen;
+    }
+
+    .app{
+      width:min(1020px, 100%);
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:22px;
+      position:relative;
+      z-index:1;
+      align-items:stretch;
+    }
+
+    @media (max-width: 900px){
+      .app{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(216,178,92,.28);
+      border-radius: 22px;
+      box-shadow: 0 22px 65px rgba(0,0,0,.45);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .card::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(216,178,92,.16), transparent 45%),
+        radial-gradient(ellipse at 80% 80%, rgba(15,107,74,.28), transparent 52%);
+    }
+
+    .card-inner{
+      position:relative;
+      z-index:1;
+      padding:26px;
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:18px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      margin-bottom:2px;
+    }
+
+    .medallion{
+      width:56px;
+      height:56px;
+      border-radius:18px;
+      border:1px solid rgba(216,178,92,.55);
+      box-shadow: 0 12px 26px rgba(0,0,0,.35);
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(243,210,123,.92), rgba(216,178,92,.18) 60%, rgba(15,107,74,.25) 100%);
+      color: var(--emerald-2);
+      font-weight:900;
+      letter-spacing:.5px;
+    }
+
+    .medallion span{ font-size:22px; transform: translateY(-1px); }
+
+    .title{ text-align:center; }
+    .title h1{
+      font-size: clamp(22px, 3.2vw, 34px);
+      line-height:1.1;
+      letter-spacing:.4px;
+      text-shadow: 0 10px 30px rgba(0,0,0,.35);
+      margin-bottom:8px;
+    }
+    .title p{
+      color: rgba(255,255,255,.85);
+      font-size: 14px;
+      line-height:1.5;
+    }
+
+    .form-area{
+      margin-top:6px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .field label{
+      display:block;
+      font-weight:700;
+      color: rgba(255,255,255,.92);
+      margin-bottom:8px;
+      letter-spacing:.2px;
+      font-size: 14px;
+    }
+
+    .field input{
+      width:100%;
+      padding: 14px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(216,178,92,.35);
+      background: rgba(7,22,15,.55);
+      color: var(--white);
+      outline:none;
+      transition: border-color .2s ease, box-shadow .2s ease, transform .05s ease;
+      font-size: 15px;
+    }
+
+    .field input::placeholder{ color: rgba(255,255,255,.55); }
+
+    .field input:focus{
+      border-color: rgba(243,210,123,.75);
+      box-shadow: 0 0 0 4px rgba(216,178,92,.18);
+    }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top:6px;
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-weight:900;
+      letter-spacing:.4px;
+      transition: transform .15s ease, filter .2s ease, box-shadow .2s ease;
+      user-select:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-width: 160px;
+    }
+
+    .btn-primary{
+      background: linear-gradient(120deg, var(--gold-2) 0%, var(--gold) 45%, #b8863f 100%);
+      color:#1a1305;
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
+    }
+    .btn-primary:hover{ transform: translateY(-2px); filter: brightness(1.03); }
+    .btn-primary:active{ transform: translateY(0px) scale(.99); }
+
+
+    .hint{
+      font-size: 12.5px;
+      color: rgba(255,255,255,.72);
+      line-height:1.4;
+    }
+
+    .personalized{
+      margin-top: 2px;
+      text-align:center;
+    }
+
+    .greeting{
+      font-size: clamp(20px, 3vw, 34px);
+      font-weight: 950;
+      letter-spacing: .6px;
+      line-height:1.15;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(216,178,92,.22);
+      box-shadow: 0 18px 45px rgba(0,0,0,.25);
+    }
+
+    /* Smooth fade-in for personalized text */
+    .fade-in{
+      opacity:0;
+      transform: translateY(10px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .fade-in.visible{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    .subline{
+      margin-top:10px;
+      color: rgba(255,255,255,.80);
+      font-size: 14px;
+    }
+
+    /* Image container */
+    .image-card .card-inner{ padding: 20px; }
+
+    .image-frame{
+      flex:1;
+      min-height: 360px;
+      border-radius: 20px;
+      border: 1px solid rgba(216,178,92,.26);
+      background: rgba(7,22,15,.45);
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+
+    .image-frame::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(216,178,92,.18), transparent 45%),
+        radial-gradient(ellipse at 80% 70%, rgba(15,107,74,.25), transparent 55%);
+      opacity:.9;
+    }
+
+    .hero-img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      position:relative;
+      z-index:1;
+      display:block;
+    }
+
+    .img-caption{
+      margin-top: 10px;
+      text-align:center;
+      font-size: 12.5px;
+      color: rgba(255,255,255,.75);
+      padding: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app" aria-label="Eid Ul Adh-ha greeting page">
+
+    <!-- Left: Form + Greeting -->
+    <section class="card" aria-label="Greeting form">
+      <div class="card-inner">
+        <div class="brand" aria-hidden="true">
+          <div class="medallion"><span>☪</span></div>
+        </div>
+
+        <div class="title">
+          <h1>Celebrate Eid Ul Adh-ha</h1>
+          <p>Enter your name to receive a personalized greeting.</p>
+        </div>
+
+        <div id="formArea" class="form-area">
+          <form id="greetForm" autocomplete="on">
+            <div class="field">
+              <label for="nameInput">Your name</label>
+              <input id="nameInput" name="name" type="text" required placeholder="e.g. Amina, Juma, Omar" />
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" type="submit">
+                <span>Celebrate</span>
+                <span aria-hidden="true">✨</span>
+              </button>
+            </div>
+
+            <p class="hint">We’ll show your greeting instantly — enjoy the festive vibe.</p>
+          </form>
+        </div>
+
+        <div id="greetingArea" class="personalized" style="display:none;">
+          <div id="greetingText" class="greeting fade-in" role="status" aria-live="polite"></div>
+          <div class="subline">May your Eid be filled with peace, blessings, and joy.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      const greetForm = document.getElementById('greetForm');
+      const nameInput = document.getElementById('nameInput');
+      const resetBtn = document.getElementById('resetBtn');
+
+      const formArea = document.getElementById('formArea');
+      const greetingArea = document.getElementById('greetingArea');
+      const greetingText = document.getElementById('greetingText');
+
+      function escapeHtml(str){
+        return String(str).replace(/[&<>"']/g, (c)=>({
+          "&":"&amp;",
+          "<":"<",
+          ">":">",
+          '"':'"',
+          "'":"&#39;"
+        }[c]));
+      }
+
+
+      greetForm.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const rawName = nameInput.value.trim();
+        const safeName = escapeHtml(rawName);
+        const greeting = `HAPPY EID UL ADH-HA, ${safeName}!`;
+
+        greetingText.textContent = greeting;
+
+        // Replace/update the form area upon submission
+        formArea.style.display = 'none';
+        greetingArea.style.display = 'block';
+
+        // Smooth fade-in animation for personalized text
+        requestAnimationFrame(()=>{
+          greetingText.classList.remove('visible');
+          // force reflow to restart transition
+          void greetingText.offsetWidth;
+          greetingText.classList.add('visible');
+        });
+      });
+
+      resetBtn.addEventListener('click', ()=>{
+        greetingText.textContent = '';
+        greetingArea.style.display = 'none';
+        formArea.style.display = 'flex';
+        nameInput.value = '';
+      });
+    })();
+  </script>
+</body>
+</html>
+

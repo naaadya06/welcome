@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Nadya's Tech Hub | Sign in</title>
+  <!-- Google Fonts + Font Awesome 6 (free icons) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: radial-gradient(ellipse at 40% 40%, #302f78, #0a1117);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* soft animated grain texture (optional atmospheric depth) */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(rgba(220, 190, 140, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* main card container */
+    .login-card {
+      background: rgba(20, 28, 32, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 2rem;
+      padding: 2.2rem 2rem 2.5rem;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 245, 210, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+      animation: fadeSlideUp 0.65s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      z-index: 2;
+    }
+
+    .login-card:hover {
+      box-shadow: 0 30px 55px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(245, 195, 100, 0.25);
+      transform: translateY(-3px);
+    }
+
+    /* header section */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .house-icon {
+      font-size: 2.5rem;
+      color: #f5c57a;
+      background: rgba(245, 197, 122, 0.12);
+      width: 65px;
+      height: 65px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+
+    .brand-header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #FFF3DF, #F7CF8C);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.35rem;
+      text-shadow: 0 2px 3px rgba(0,0,0,0.1);
+    }
+
+    .tagline {
+      color: #cddce9;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      opacity: 0.85;
+    }
+
+    /* form field wrapper */
+    .input-group {
+      margin-bottom: 1.4rem;
+      position: relative;
+    }
+
+    .input-group i {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      color: #e2cfaa;
+      transition: color 0.2s;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .input-group input {
+      width: 100%;
+      background: rgba(10, 18, 22, 0.65);
+      border: 1px solid rgba(230, 200, 140, 0.3);
+      border-radius: 60px;
+      padding: 0.9rem 1.2rem 0.9rem 3rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #fef7e8;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.25s;
+      outline: none;
+      backdrop-filter: blur(5px);
+    }
+
+    .input-group input:focus {
+      border-color: #f5c57a;
+      background: rgba(20, 30, 34, 0.85);
+      box-shadow: 0 0 0 3px rgba(245, 197, 122, 0.25);
+    }
+
+    .input-group input::placeholder {
+      color: #b3c6d4;
+      font-weight: 400;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* additional row (remember & forgot) */
+    .options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1rem 0 1.6rem;
+      font-size: 0.85rem;
+    }
+
+    .checkbox-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #dfe9f0;
+      cursor: pointer;
+    }
+
+    .checkbox-wrap input {
+      width: 1rem;
+      height: 1rem;
+      accent-color: #f5b642;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: #f5c57a;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s, border-bottom 0.2s;
+      border-bottom: 1px dotted rgba(245, 197, 122, 0.4);
+    }
+
+    .forgot-link:hover {
+      color: #ffdfaa;
+      border-bottom-color: #f5c57a;
+    }
+
+    /* login button */
+    .login-btn {
+      width: 100%;
+      background: linear-gradient(105deg, #f5b642 0%, #e6892e 100%);
+      border: none;
+      border-radius: 60px;
+      padding: 0.9rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      color: #1f1a0f;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      margin-bottom: 1.8rem;
+    }
+
+    .login-btn i {
+      font-size: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .login-btn:hover {
+      background: linear-gradient(105deg, #ffc45c, #f5962e);
+      transform: scale(1.02);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .login-btn:hover i {
+      transform: translateX(4px);
+    }
+
+    .login-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* signup redirect */
+    .signup-prompt {
+      text-align: center;
+      color: #bacddc;
+      font-size: 0.9rem;
+    }
+
+    .signup-prompt a {
+      color: #f5d38e;
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 0.3rem;
+      border-bottom: 1px solid rgba(245, 195, 100, 0.5);
+      transition: all 0.2s;
+    }
+
+    .signup-prompt a:hover {
+      color: #ffe0aa;
+      border-bottom-color: #f5c57a;
+    }
+
+    /* demo subtle watermark (optional) */
+    .demo-note {
+      text-align: center;
+      margin-top: 1.8rem;
+      font-size: 0.7rem;
+      color: #8fa5b5;
+      letter-spacing: 0.3px;
+      opacity: 0.7;
+    }
+
+    /* keyframes */
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* responsive adjustments */
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 1.6rem 1.4rem 2rem;
+      }
+      .brand-header h1 {
+        font-size: 1.7rem;
+      }
+      .input-group input {
+        padding: 0.8rem 1rem 0.8rem 2.8rem;
+        font-size: 0.9rem;
+      }
+      .input-group i {
+        left: 14px;
+        font-size: 1rem;
+      }
+      .login-btn {
+        padding: 0.75rem;
+      }
+      .options-row {
+        font-size: 0.75rem;
+      }
+    }
+
+    /* remove autofill background override */
+    input:-webkit-autofill,
+    input:-webkit-autofill:focus {
+      transition: background-color 0s 600000s, color 0s 600000s;
+    }
+    input:-webkit-autofill {
+      -webkit-text-fill-color: #fef7e8;
+      caret-color: #f5c57a;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-card">
+  <div class="brand-header">
+    <div class="house-icon">
+      <i class="fas fa-code"></i>
+    </div>
+    <h1>Welcome to Nadya's Tech Hub</h1>
+    <div class="tagline">Your best coding partner <br>Sign in to continue</div>
+  </div>
+
+  <form id="loginForm" action="#" method="post">
+    <!-- Email / Username field -->
+    <div class="input-group">
+      <i class="fas fa-envelope"></i>
+      <input type="text" id="username" name="username" placeholder="Email or username" autocomplete="username">
+    </div>
+
+    <!-- Password field -->
+    <div class="input-group">
+      <i class="fas fa-lock"></i>
+      <input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password">
+    </div>
+
+    <!-- Row: remember + forgot -->
+    <div class="options-row">
+      <label class="checkbox-wrap">
+        <input type="checkbox" id="rememberCheck"> 
+        <span>Keep me signed in</span>
+      </label>
+      <a href="#" id="forgotPasswordLink" class="forgot-link">Forgot password?</a>
+    </div>
+
+    <!-- Login button -->
+    <button type="submit" class="login-btn">
+      <span>Sign in</span>
+      <i class="fas fa-arrow-right"></i>
+    </button>
+
+    <div class="signup-prompt">
+      <span>No account yet?</span>
+      <a href="#" id="signupRedirectLink">Click to register</a>
+    </div>
+    <div class="demo-note">
+      <i class="fas fa-code"></i>  demo experience — secure & stylish
+    </div>
+  </form>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const form = document.getElementById('loginForm');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const forgotLink = document.getElementById('forgotPasswordLink');
+    const signupLink = document.getElementById('signupRedirectLink');
+    const rememberCheckbox = document.getElementById('rememberCheck');
+
+    // Helper: show a subtle, classy alert (optional custom style, but window alert fits demo)
+    function showMessage(title, text, isError = false) {
+      // using native alert for simplicity and clarity, but with a nice prefix
+      if (isError) {
+        alert(`⛔ ${title}\n${text}`);
+      } else {
+        alert(`✨ ${title}\n${text}`);
+      }
+    }
+
+    // Handle login form submit
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      // simple validation: both fields required
+      if (username === '' || password === '') {
+        showMessage('Hold on', 'Please fill in both your email/username and password to enter Rollins\' House.', true);
+        return;
+      }
+
+      // Demo success: welcome user with their name
+      const rememberStatus = rememberCheckbox.checked ? ' (remember preference active)' : '';
+      showMessage(
+        'Welcome home 🏠', 
+        `Hello ${username}, you’ve successfully entered Rollins' House.${rememberStatus}\n\nStep into elegance — demo login complete.`
+      );
+      
+      // Optional: you could reset password field for demo (not recommended, but just for style)
+      // But we keep it so they see the filled fields, better ux for demo. No auto reset.
+      // (for demonstration purposes, we do not clear fields)
+    });
+
+    // Forgot password demo interaction
+    forgotLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      showMessage(
+        'Reset link', 
+        'A secure recovery link would be sent to your registered email.\n(Demo mode — no actual email sent)',
+        false
+      );
+    });
+
+    // Signup demo interaction
+    signupLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      showMessage(
+        'Join the House', 
+        'Create your Rollins\' House account and unlock exclusive experiences.\n(Demo redirection — registration flow would open)',
+        false
+      );
+    });
+
+    // Small extra: handle "Enter" key already works because of form submit,
+    // but also nice if user clicks, we have full coverage.
+    // Additional style: animate focus highlight when using keyboard — already done via CSS.
+  })();
+</script>
+</body>
+</html>
